@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGX Gym</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<!-- HOME -->
+
+<div id="homeScreen">
+
+<div class="container">
+
+<div class="hero-card">
+
+<div class="logo">
+AGX Gym
+</div>
+
+<div class="welcome">
+Buenos días, Aguatxo
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="section-title">
+HOY TOCA
+</div>
+
+<select id="diaSelect" class="custom-select">
+
+<option value="empuje">
+Empuje
+</option>
+
+<option value="pierna">
+Pierna
+</option>
+
+<option value="espalda">
+Espalda
+</option>
+
+<option value="superseries">
+Superseries
+</option>
+
+</select>
+
+<br><br>
+
+<button onclick="mostrarEntreno()">
+COMENZAR ENTRENAMIENTO
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="section-title">
+OBJETIVO SEMANAL
+</div>
+
+<div class="week-progress">
+
+✅ Empuje<br>
+⬜ Pierna<br>
+⬜ Espalda<br>
+⬜ Superseries
+
+</div>
+
+<div class="progress-bar">
+<div class="progress-fill"></div>
+</div>
+
+<div class="progress-percent">
+25%
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LISTA DE EJERCICIOS -->
+
+<div id="workoutScreen" style="display:none;">
+
+<div class="container">
+
+<div class="card">
+
+<div class="section-title">
+ENTRENAMIENTO
+</div>
+
+<h2 id="tituloDia">
+EMPUJE
+</h2>
+
+</div>
+
+<div class="card">
+
+<div id="exerciseList">
+</div>
+
+</div>
+
+<button onclick="volverInicio()">
+VOLVER
+</button>
+
+</div>
+
+</div>
+
+<!-- EJERCICIO -->
+
+<div id="exerciseScreen" style="display:none;">
+
+<div class="container">
+
+<div class="card">
+
+<div class="section-title">
+EJERCICIO
+</div>
+
+<select
+id="ejercicioSelect"
+class="custom-select"
+onchange="cambiarEjercicio()">
+</select>
+
+</div>
+
+<div class="card">
+
+<div class="section-title">
+OBJETIVO
+</div>
+
+<div id="objetivoEjercicio">
+
+25 x 10<br>
+25 x 10<br>
+25 x 10
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="section-title">
+REALIZADO
+</div>
+
+<div id="seriesRealizadas">
+No hay series todavía
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="section-title">
+NUEVA SERIE
+</div>
+
+<p>Peso</p>
+
+<div class="selector">
+
+<button
+class="small-btn"
+onclick="cambiarPeso(-0.5)">
+-
+</button>
+
+<div
+id="pesoActual"
+class="selector-value">
+25.0 kg
+</div>
+
+<button
+class="small-btn"
+onclick="cambiarPeso(0.5)">
++
+</button>
+
+</div>
+
+<p>Repeticiones</p>
+
+<div class="selector">
+
+<button
+class="small-btn"
+onclick="cambiarReps(-1)">
+-
+</button>
+
+<div
+id="repsActual"
+class="selector-value">
+10
+</div>
+
+<button
+class="small-btn"
+onclick="cambiarReps(1)">
++
+</button>
+
+</div>
+
+<button onclick="guardarSerie()">
+AÑADIR SERIE
+</button>
+
+</div>
+
+<button onclick="volverEntreno()">
+VOLVER AL ENTRENO
+</button>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
